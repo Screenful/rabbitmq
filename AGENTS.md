@@ -11,8 +11,10 @@ exchange.
 
 ## Files
 - `Dockerfile`, `rabbitmq.conf`, `render.yaml`: the deployment.
-- `monitor-queues.sh` (started by `entrypoint-with-monitor.sh`): logs the
-  queue count every 10 minutes and logs `SERROR` for each queue over
+- `monitor-queues.sh` (started by `entrypoint-with-monitor.sh`): every 10
+  minutes logs each queue's messages and consumers
+  (`Queue monitor: queue=NAME messages=N consumers=N`, read by qabot in
+  Semantly-agents, so keep the format) and `SERROR` for each queue over
   `QUEUE_ALERT_THRESHOLD` messages (default 1000). Log alerts may match the
   `SERROR` string, so don't change it.
 

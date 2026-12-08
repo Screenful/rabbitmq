@@ -19,7 +19,8 @@ It logs these lifecycle messages:
 On each run, it:
 - Reads all queues
 - Prints the queue count as: Queue monitor: queue count=N
-- Checks each queue length
+- Prints each queue's messages and consumers as: Queue monitor: queue=NAME messages=N consumers=N
+  (qabot in Semantly agents reads these lines: keep the format)
 - Prints an error for each queue over 1000 messages with the string SERROR
 
 Schedule:

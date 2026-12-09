@@ -8,11 +8,15 @@ INTERVAL_SECONDS="${QUEUE_MONITOR_INTERVAL_SECONDS:-600}"
 echo "Queue monitor started"
 
 check_queues() {
-  output="$(rabbitmqctl list_queues -q name messages 2>/dev/null || true)"
+  if ! output="$(rabbitmqctl list_queues -s name messages 2>&1)"; then
+    echo "Queue monitor: check FAILED: $(printf '%s\n' "$output" | sed '/^$/d' | head -n 1)"
+    return 0
+  fi
 
   queue_count="$(printf '%s\n' "$output" | sed '/^$/d' | wc -l | tr -d ' ')"
 
-  printf '%s\n' "$output" | while IFS='\t' read -r queue_name queue_length; do
+  tab="$(printf '\t')"
+  printf '%s\n' "$output" | while IFS="$tab" read -r queue_name queue_length; do
     queue_name="${queue_name:-}"
     queue_length="${queue_length:-0}"
 

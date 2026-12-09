@@ -14,13 +14,14 @@ The container includes a queue monitoring script that runs in the background.
 
 It logs these lifecycle messages:
 - Queue monitor started
-- Queue monitor: check successfully finished
+- Queue monitor: check successfully finished (queue count=N)
+- Queue monitor: check FAILED: <error> (when rabbitmqctl cannot read the queues, e.g. the broker is down or still starting)
 
 On each run, it:
-- Reads all queues
-- Prints the queue count as: Queue monitor: queue count=N
+- Reads all queues in the default vhost
 - Checks each queue length
-- Prints an error for each queue over 1000 messages with the string SERROR
+- Prints an error for each queue over the threshold (default 1000 messages) with the string SERROR
+- Prints the finished line with the queue count
 
 Schedule:
 - First run: 20 seconds after startup
